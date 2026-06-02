@@ -1,0 +1,245 @@
+{
+  "id": "scenario-4",
+  "name": "Operator-heavy",
+  "description": "KPN dominates the Bengaluru->Kochi fleet (8 of 10). Operator weight raised to 2.0 so tuning it visibly changes the schedule.",
+  "battery": {
+    "range_km": 240,
+    "charge_duration_min": 25
+  },
+  "simulation": {
+    "speed_kmph": 60
+  },
+  "weights": {
+    "individual": 1.0,
+    "operator": 2.0,
+    "overall": 1.0
+  },
+  "scheduler": {
+    "strategy": "all_feasible",
+    "dispatch": "weighted",
+    "rules": [
+      "individual_wait",
+      "operator_fairness",
+      "network_efficiency"
+    ],
+    "constraints": [
+      "battery_range",
+      "charger_capacity",
+      "route_order"
+    ]
+  },
+  "routes": [
+    {
+      "id": "blr-kochi",
+      "nodes": [
+        "Bengaluru",
+        "A",
+        "B",
+        "C",
+        "D",
+        "Kochi"
+      ],
+      "segments": [
+        {
+          "start": "Bengaluru",
+          "end": "A",
+          "distance_km": 100
+        },
+        {
+          "start": "A",
+          "end": "B",
+          "distance_km": 120
+        },
+        {
+          "start": "B",
+          "end": "C",
+          "distance_km": 100
+        },
+        {
+          "start": "C",
+          "end": "D",
+          "distance_km": 120
+        },
+        {
+          "start": "D",
+          "end": "Kochi",
+          "distance_km": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "A",
+      "chargers": 1
+    },
+    {
+      "id": "B",
+      "chargers": 1
+    },
+    {
+      "id": "C",
+      "chargers": 1
+    },
+    {
+      "id": "D",
+      "chargers": 1
+    }
+  ],
+  "operators": [
+    {
+      "id": "kpn",
+      "name": "KPN"
+    },
+    {
+      "id": "freshbus",
+      "name": "Freshbus"
+    },
+    {
+      "id": "flixbus",
+      "name": "Flixbus"
+    }
+  ],
+  "buses": [
+    {
+      "id": "bus-BK-01",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "19:00"
+    },
+    {
+      "id": "bus-BK-02",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "19:15"
+    },
+    {
+      "id": "bus-BK-03",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "19:30"
+    },
+    {
+      "id": "bus-BK-04",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "19:45"
+    },
+    {
+      "id": "bus-BK-05",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "20:00"
+    },
+    {
+      "id": "bus-BK-06",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "20:15"
+    },
+    {
+      "id": "bus-BK-07",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "20:30"
+    },
+    {
+      "id": "bus-BK-08",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "20:45"
+    },
+    {
+      "id": "bus-BK-09",
+      "operator": "freshbus",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "21:00"
+    },
+    {
+      "id": "bus-BK-10",
+      "operator": "flixbus",
+      "route": "blr-kochi",
+      "direction": "forward",
+      "departure": "21:15"
+    },
+    {
+      "id": "bus-KB-01",
+      "operator": "freshbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "19:00"
+    },
+    {
+      "id": "bus-KB-02",
+      "operator": "flixbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "19:15"
+    },
+    {
+      "id": "bus-KB-03",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "19:30"
+    },
+    {
+      "id": "bus-KB-04",
+      "operator": "freshbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "19:45"
+    },
+    {
+      "id": "bus-KB-05",
+      "operator": "flixbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "20:00"
+    },
+    {
+      "id": "bus-KB-06",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "20:15"
+    },
+    {
+      "id": "bus-KB-07",
+      "operator": "freshbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "20:30"
+    },
+    {
+      "id": "bus-KB-08",
+      "operator": "flixbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "20:45"
+    },
+    {
+      "id": "bus-KB-09",
+      "operator": "kpn",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "21:00"
+    },
+    {
+      "id": "bus-KB-10",
+      "operator": "freshbus",
+      "route": "blr-kochi",
+      "direction": "reverse",
+      "departure": "21:15"
+    }
+  ]
+}
